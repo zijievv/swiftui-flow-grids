@@ -54,10 +54,20 @@ public struct VFlowGrid: Layout {
 
     private func rowStartX(in bounds: CGRect, rowWidth: CGFloat) -> CGFloat {
         switch rowAlignment {
+#if !os(watchOS) && !os(tvOS)
         case .leading, .listRowSeparatorLeading:
             return bounds.minX
+#else
+        case .leading:
+            return bounds.minX
+#endif
+#if !os(watchOS) && !os(tvOS)
         case .trailing, .listRowSeparatorTrailing:
             return bounds.maxX - rowWidth
+#else
+        case .trailing:
+            return bounds.maxX - rowWidth
+#endif
         case .center:
             return (bounds.maxX + bounds.minX - rowWidth) / 2
         default:
