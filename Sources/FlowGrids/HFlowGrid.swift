@@ -68,10 +68,20 @@ public struct HFlowGrid: Layout {
 
     private func itemStartX(width: CGFloat, colMinX: CGFloat, colWidth: CGFloat) -> CGFloat {
         switch itemAlignment {
+#if !os(watchOS) && !os(tvOS)
         case .leading, .listRowSeparatorLeading:
             return colMinX
+#else
+        case .leading:
+            return colMinX
+#endif
+#if !os(watchOS) && !os(tvOS)
         case .trailing, .listRowSeparatorTrailing:
             return colMinX + colWidth - width
+#else
+        case .trailing:
+            return colMinX + colWidth - width
+#endif
         case .center:
             return colMinX + (colWidth - width) / 2
         default:
